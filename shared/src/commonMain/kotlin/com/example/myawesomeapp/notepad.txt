@@ -1,0 +1,21 @@
+As part of our interview process, we would like you to complete a short take-home assignment to help us assess your understanding of Kotlin Multiplatform (KMP), clean architecture, and cross-platform mobile development.
+
+The objective of this assignment is to build a simple Kotlin Multiplatform application that runs on both Android and iOS. The app should make a network request to a public REST API endpoint and display the response data in a list-based UI on each platform. On Android, the data should be shown using a RecyclerView, and on iOS, it should be displayed using either a UITableView or a SwiftUI List.
+
+The API endpoint to be used is https://meowfacts.herokuapp.com/?count=3. The endpoint accepts a query parameter called count, which determines how many items are returned in the response. While the example uses a count of three, your implementation should not assume a fixed value. The API returns a JSON response containing an array of strings, where each string represents a cat fact.
+
+All networking, data parsing, and business logic should be implemented in the shared KMP module (commonMain). You are expected to use Ktor Client for network calls and kotlinx.serialization for JSON parsing. The shared module should expose a clean API (such as a repository or use case) that can be consumed by both Android and iOS. The shared logic should also handle loading, success, and error states in a platform-agnostic way.
+
+On the Android side, the app should consume the shared module and display the list of facts in a RecyclerView. Each item should show the fact text along with its index (starting from 1). You are expected to follow a basic MVVM-style approach, using a ViewModel and observable state (for example, StateFlow). The network request should be triggered when the screen is opened.
+
+On the iOS side, the app should also consume the shared module from Swift. You may choose UIKit or SwiftUI for the UI implementation. The list of facts should be displayed clearly, and loading and error states should be handled appropriately in the UI.
+
+We expect a clean separation of concerns between shared code and platform-specific code. Platform-specific logic should not leak into the common module. Dependency injection can be handled manually; no external DI framework is required. Code readability, structure, and correctness are important.
+
+As optional enhancements, you may add features such as pull-to-refresh, the ability to change the count dynamically, basic unit tests for the shared logic, or simple pagination handling. These are not mandatory and will be treated as bonus points.
+
+Please submit the assignment as a GitHub repository (public or private with access). The repository should include a README file explaining how to run the project, the architecture decisions you made, and any trade-offs you considered. The project should compile and run successfully on an Android emulator and an iOS simulator.
+
+We will evaluate the submission based on your understanding of Kotlin Multiplatform, code organization, use of shared business logic, error handling, and correctness of the UI implementation on both platforms.
+
+If you have any questions or need clarification, feel free to reach out. We look forward to reviewing your submission.
