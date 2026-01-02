@@ -12,12 +12,12 @@ class AndroidCatFactsViewModel : ViewModel() {
 
     val uiState: StateFlow<CatFactsUiState> = sharedViewModel.uiState
 
-    fun loadCatFacts(count: Int = 5) {
-        sharedViewModel.loadCatFacts(count)
+    fun loadCatFacts() {
+        sharedViewModel.loadCatFacts()
     }
 
-    fun refresh(count: Int = 5) {
-        loadCatFacts(count)
+    fun refresh() {
+        loadCatFacts()
     }
 }
 

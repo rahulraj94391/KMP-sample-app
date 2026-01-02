@@ -17,15 +17,16 @@ class CatFactsViewModel(
     private val _uiState = MutableStateFlow<CatFactsUiState>(CatFactsUiState.Loading)
     val uiState: StateFlow<CatFactsUiState> = _uiState
 
-    fun loadCatFacts(count: Int) {
+    fun loadCatFacts() {
         scope.launch {
             coroutineScope {
-                val result = repository.getCatFacts(count)
-                _uiState.value = result.fold(onSuccess = { CatFactsUiState.Success(it) }, onFailure = {
-                    CatFactsUiState.Error(
-                        it.message ?: "Unknown error"
-                    )
-                })
+                val result = repository.getCatFacts()
+                _uiState.value = result.fold(
+                    onSuccess = { CatFactsUiState.Success(it) },
+                    onFailure = {
+                        CatFactsUiState.Error(it.message ?: "Unknown error")
+                    }
+                )
             }
         }
     }

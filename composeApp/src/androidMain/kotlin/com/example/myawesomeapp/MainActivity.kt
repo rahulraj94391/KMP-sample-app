@@ -1,6 +1,7 @@
 package com.example.myawesomeapp
 
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import android.widget.Button
 import android.widget.ProgressBar
@@ -44,7 +45,7 @@ class MainActivity : AppCompatActivity() {
         observeUiState()
 
         // Load cat facts when the screen opens
-        viewModel.loadCatFacts(5)
+        viewModel.loadCatFacts()
     }
 
     private fun setupViews() {
@@ -63,7 +64,8 @@ class MainActivity : AppCompatActivity() {
         }
 
         retryButton.setOnClickListener {
-            viewModel.loadCatFacts(5)
+            Log.d("9155881234", "retryButton clicked")
+            viewModel.loadCatFacts()
         }
     }
 
@@ -75,7 +77,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun setupSwipeRefresh() {
         swipeRefreshLayout.setOnRefreshListener {
-            viewModel.refresh(5)
+            viewModel.refresh()
         }
     }
 
@@ -88,7 +90,10 @@ class MainActivity : AppCompatActivity() {
                     when (state) {
                         is CatFactsUiState.Loading -> showLoading()
                         is CatFactsUiState.Success -> showSuccess(state.facts)
-                        is CatFactsUiState.Error -> showError(state.message)
+                        is CatFactsUiState.Error -> {
+                            Log.d("9155881234", "observeUiState: ${state.message}")
+                            showError(state.message)
+                        }
                     }
                 }
             }
